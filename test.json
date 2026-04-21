@@ -1,0 +1,82 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Controller Projects",
+    "type": "object",
+    "required": [
+        "controller_projects"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "controller_projects": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "organization",
+                    "scm_type",
+                    "scm_url",
+                    "scm_credential"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "pattern": "^ricky-raman-(test|test1)(-[a-z0-9_-]+)?$",
+                        "description": "Project name must "
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "default_environment": {
+                        "type": "string"
+                    },
+                    "organization": {
+                        "type": "string",
+                        "const": "test"
+                    },
+                    "wait": {
+                        "type": "boolean"
+                    },
+                    "update_project": {
+                        "type": "boolean"
+                    },
+                    "allow_override": {
+                        "type": "boolean"
+                    },
+                    "scm_type": {
+                        "type": "string",
+                        "const": "git"
+                    },
+                    "scm_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https://.*$"
+                    },
+                    "scm_branch": {
+                        "type": "string"
+                    },
+                    "scm_credential": {
+                        "type": "string",
+                        "const": "testing"
+                    },
+                    "scm_clean": {
+                        "type": "boolean"
+                    },
+                    "scm_update_on_launch": {
+                        "type": "boolean"
+                    },
+                    "scm_delete_on_update": {
+                        "type": "boolean"
+                    },
+                    "scm_track_submodules": {
+                        "type": "boolean"
+                    },
+                    "timeout": {
+                        "type": "integer"
+                    }
+                }
+            }
+        }
+    }
+}
